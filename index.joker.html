@@ -1,0 +1,213 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="./output.css" rel="stylesheet">
+</head>
+<body>
+    <style>
+    .hero-bg {
+      background-size: cover;
+      background-position: center;
+    }
+    .movie-card {
+      transition: all 0.3s ease;
+    }
+    .movie-card:hover {
+      transform: scale(1.08);
+    }
+  </style>
+</head>
+<body class="bg-zinc-950 text-white">
+
+  <!-- Навигация -->
+  <nav class="bg-black/95 backdrop-blur-md border-b border-zinc-800 fixed w-full z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-8">
+        <h1 button onclick="window.location.href='index.html'" class="text-3xl font-bold text-red-600 cursor-pointer">Netflix</h1>
+      </div>
+      
+      <div class="flex-1 max-w-xl mx-8">
+        <div class="relative">
+          <input type="text" id="searchInput" placeholder="Поиск по названию..."
+                 class="w-full bg-zinc-900 border border-zinc-700 rounded-full py-3 px-6 pl-12 focus:outline-none focus:border-red-600">
+          <i class="fas fa-search absolute left-5 top-3.5 text-gray-400"></i>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-6">
+        <button onclick="showFavorites()" class="flex items-center gap-2 hover:text-red-500 transition">
+          <i class="fas fa-heart text-xl"></i>
+          <span id="favCount" class="text-sm font-medium">0</span>
+        </button>
+        <button onclick="window.location.href='index.profile.html'" 
+                class="px-6 py-2 bg-red-600 hover:bg-red-700 rounded-full text-sm font-medium transition">
+          <i class="fas fa-user"></i>
+          <span>Профиль</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Большой герой-баннер -->
+  <section class="relative h-screen pt-16">
+    <div class="absolute inset-0 hero-bg" 
+         style="background-image: linear-gradient(to right, rgba(0,0,0,0.85), rgba(0,0,0,0.25)), url('img/joker.jpg');">
+    </div>
+    
+    <div class="max-w-7xl mx-auto px-6 relative z-10 h-full flex items-center">
+      <div class="max-w-2xl">
+        <h1 class="text-7xl font-bold mb-4">JOKER</h1>
+        <div class="flex items-center gap-6 text-xl mb-6">
+          <span class="text-green-400 font-medium">2019</span>
+          <span class="bg-zinc-800 px-3 py-1 rounded">18+</span>
+          <span>2ч 2м</span>
+          <div class="flex items-center gap-1">
+            <span class="text-yellow-400">★</span>
+            <span class="font-bold">8.4</span>
+          </div>
+        </div>
+        
+        <p class="text-xl text-gray-200 mb-8 leading-relaxed">
+          История Артура Флека — человека, который борется за своё место в обществе, полным равнодушия и жестокости. 
+          Один неудачный день превращает его в легендарного Джокера.
+        </p>
+
+        <div class="flex gap-4">
+          <button onclick="alert('Начинаем просмотр Joker... 🔥')" 
+                  class="bg-red-600 hover:bg-red-700 px-10 py-4 rounded-full text-xl font-medium flex items-center gap-3 transition">
+            <i class="fas fa-play"></i> Смотреть
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-7xl mx-auto px-6 py-12">
+    <!-- Вкладки -->
+    <div class="flex gap-8 border-b border-zinc-800 mb-10">
+      <button onclick="showTab(this, 'overview')" class="tab-button active pb-4 text-lg font-medium border-b-2 border-red-600">Обзор</button>
+      <button onclick="showTab(this, 'cast')" class="tab-button pb-4 text-lg font-medium hover:text-gray-300">В ролях</button>
+      <button onclick="showTab(this, 'details')" class="tab-button pb-4 text-lg font-medium hover:text-gray-300">Детали</button>
+    </div>
+
+    <!-- Обзор -->
+    <div id="overview" class="tab-content">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+        <div class="lg:col-span-2">
+          <h3 class="text-2xl font-semibold mb-4">О фильме</h3>
+          <p class="text-gray-300 leading-relaxed text-lg">
+            Психологическая драма, которая показывает происхождение одного из самых известных злодеев в истории кино. 
+            Фильм исследует темы психического здоровья, социального неравенства и хаоса в обществе.
+          </p>
+          <div class="mt-8">
+            <h4 class="font-medium mb-3">Жанры</h4>
+            <div class="flex flex-wrap gap-3">
+              <span class="bg-zinc-900 px-5 py-2 rounded-full">Драма</span>
+              <span class="bg-zinc-900 px-5 py-2 rounded-full">Криминал</span>
+              <span class="bg-zinc-900 px-5 py-2 rounded-full">Триллер</span>
+            </div>
+          </div>
+        </div>
+        
+        <div>
+          <h4 class="font-medium mb-4">Детали</h4>
+          <ul class="space-y-4 text-gray-400">
+            <li><span class="text-white">Режиссёр:</span> Тодд Филлипс</li>
+            <li><span class="text-white">В главной роли:</span> Хоакин Феникс</li>
+            <li><span class="text-white">Оскары:</span> 2 (включая Лучшую мужскую роль)</li>
+            <li><span class="text-white">IMDb:</span> 8.4</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- В ролях -->
+    <div id="cast" class="tab-content hidden">
+      <h3 class="text-2xl font-semibold mb-8">В главных ролях</h3>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
+        <div class="text-center">
+          <img src="img/actors/Hoakin.webp" class="w-40 h-40 mx-auto rounded-full object-cover mb-4" alt="">
+          <p class="font-medium">Хоакин Феникс</p>
+          <p class="text-sm text-gray-400">Артур Флек / Джокер</p>
+        </div>
+        <div class="text-center">
+          <img src="img/actors/deniro.webp" class="w-40 h-40 mx-auto rounded-full object-cover mb-4" alt="">
+          <p class="font-medium">Роберт Де Ниро</p>
+          <p class="text-sm text-gray-400">Мюррей Франклин</p>
+        </div>
+        <div class="text-center">
+          <img src="img/actors/zazi.webp" class="w-40 h-40 mx-auto rounded-full object-cover mb-4" alt="">
+          <p class="font-medium">Зази Битц</p>
+          <p class="text-sm text-gray-400">Софи Дюмон</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Детали -->
+    <div id="details" class="tab-content hidden">
+      <h3 class="text-2xl font-semibold mb-6">Дополнительная информация</h3>
+      <div class="bg-zinc-900 rounded-2xl p-8 max-w-2xl">
+        <p class="text-gray-300">Фильм, который стал культурным феноменом. Одна из самых сильных актёрских работ Хоакина Феникса и один из лучших фильмов DC.</p>
+      </div>
+    </div>
+
+    <!-- Похожие фильмы -->
+    <div class="mt-16">
+      <h3 class="text-2xl font-semibold mb-8">Похожие фильмы</h3>
+      <div id="similarGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6"></div>
+    </div>
+  </main>
+
+  <script>
+    const similar = [
+      { title: "The Batman", img: "img/batman.png", rating: 8.7 },
+      { title: "Joker: Folie à Deux", img: "img/joker.jpg", rating: 5.5 },
+      { title: "Peaky Blinders", img: "img/peakyblinders.png", rating: 8.8 },
+      { title: "The Boys", img: "img/theboys.png", rating: 8.7 },
+      { title: "House of the Dragon", img: "img/houseofdragons.jpg", rating: 8.5 },
+    ];
+
+    function renderSimilar() {
+      const container = document.getElementById('similarGrid');
+      container.innerHTML = '';
+      similar.forEach(item => {
+        const card = `
+          <div class="movie-card cursor-pointer group relative">
+            <div class="relative rounded-xl overflow-hidden">
+              <img src="${item.img}" class="w-full aspect-[2/3] object-cover group-hover:scale-105 transition" alt="${item.title}">
+            </div>
+            <p class="mt-3 font-medium">${item.title}</p>
+            <p class="text-sm text-gray-400">${item.rating} ★</p>
+          </div>
+        `;
+        container.innerHTML += card;
+      });
+    }
+
+    function showTab(tab, tabId) {
+      document.querySelectorAll('.tab-content').forEach(content => content.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-button').forEach(btn => {
+        btn.classList.remove('active', 'border-b-2', 'border-red-600');
+      });
+      tab.classList.add('active', 'border-b-2', 'border-red-600');
+    }
+
+    function toggleFavorite(id) {
+      alert(`Joker добавлен в избранное ❤️`);
+    }
+
+    function showFavorites() {
+      alert("Переход в избранное");
+    }
+
+    window.onload = () => {
+      renderSimilar();
+      document.getElementById('favCount').textContent = "6";
+    };
+  </script>
+</body>
+</html>
